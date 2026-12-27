@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>מתכנן התואר בניהול וכלכלה</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body><style>#gate{background:var(--sun);color:var(--sunink);min-height:100vh;display:grid;place-items:center;padding:24px 16px}.gate{background:var(--bg);color:var(--ink);border-radius:14px;padding:28px;width:min(440px,100%);display:grid;gap:16px}.gate h1{font-size:30px}.gate form{display:grid;gap:14px}label.f{display:grid;gap:5px;font-weight:500}label.c{display:flex;gap:10px}label.c input{width:22px;min-height:22px;height:22px;flex:none}.why{color:var(--bad);font-weight:500}.gate .why:empty{display:none}body:has(#gate) .app{display:none}</style><div class="app">
+<style>
+#setup{background:var(--sun);color:var(--sunink);min-height:100vh;padding-block:30px 60px}
+#setup h1{font-size:clamp(32px,5vw,50px);max-width:16ch}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.form{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;display:grid;gap:26px}
+.form fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}.form legend{font-weight:700;font-size:21px;padding:0;margin-bottom:10px}
+label.f{display:grid;gap:5px;font-weight:500}label.c{display:flex;gap:10px;align-items:flex-start;min-height:32px}label.c input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#17151c}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+#past summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}#past details{border-top:1.5px solid var(--line)}.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}.pr .seg{flex-wrap:nowrap;gap:4px}.pr .seg button{padding:6px 10px;font-size:14px}
+.my{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.my h3{grid-column:1/-1;font-size:16px}
+.mc{border:1.5px solid var(--mut);border-radius:10px;text-align:center;overflow:hidden;display:flex;flex-direction:column}.mc span{padding-top:6px}.mc output{font-weight:700;font-size:28px;line-height:1.15}.mc small{min-height:20px;font-size:13px;color:var(--mut)}.mc div{display:flex;border-top:1.5px solid var(--line)}.mc button{flex:1;border:0;background:none;min-height:44px;font-size:22px;cursor:pointer}.mc button:hover{background:var(--sun);color:var(--sunink)}.mc.zero{background:repeating-linear-gradient(135deg,transparent 0 10px,light-dark(#f0edf3,#24222b) 10px 20px)}.mc.end{opacity:.55}.mc.off{border-style:dotted;opacity:.4}
+.pre{position:sticky;top:20px}.pre h2{font-size:clamp(34px,5vw,54px)}.strip{display:flex;align-items:flex-end;gap:5px;height:210px;margin-top:22px;border-bottom:3px solid #17151c}.strip div{flex:1;display:flex;flex-direction:column-reverse;gap:3px}.strip i{display:block;height:24px;border-radius:3px;border:1.5px solid #17151c}.lab{display:flex;gap:5px;font-size:13px}.lab span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.k-man{background:var(--man)}.k-eco{background:var(--eco)}.k-base{background:var(--base)}.k-eng{background:var(--eng)}.k-any{background:var(--card)}
+@media(max-width:860px){.form{padding:16px}.two{grid-template-columns:minmax(0,1fr)}.pre{position:static;order:-1}.strip{height:130px}.strip i{height:13px}}
+</style>
+<main id="setup" hidden><div class="wrap">
+<h1>בונים יחד את מסלול התואר שלך</h1><p style="margin-top:10px;max-width:60ch">ניהול וכלכלה באוניברסיטה הפתוחה. עונים על כמה שאלות ומקבלים תוכנית לפי דרישות הקדם. אחר כך אפשר לשנות הכול.</p>
+<div class="two"><form class="form" id="form">
+<fieldset><legend>איפה היום בתואר?</legend><div class="seg" id="stage"><button type="button" data-h="0">מתחילים מהתחלה</button><button type="button" data-h="1">כבר למדתי חלק</button></div>
+<div id="past" hidden><p>מסמנים מה כבר עבר ומה לומדים עכשיו. התוכנית תיבנה רק למה שנשאר.</p><p id="pastn" aria-live="polite" style="font-weight:700;margin-block:8px"></p><div id="pastl"></div>
+<p class="small mut">אנגלית שכבר עברת: בוחרים למטה את הרמה הנוכחית. קורס שלא נמצא ברשימה או נקודות ממוסד אחר: לכתוב בבקשות האישיות.</p></div></fieldset>
+<fieldset><legend>קצב הלימודים</legend>
+<label class="f"><span id="startl"></span><select id="start"></select></label>
+<div><b style="font-weight:500" id="yearl"></b><div class="seg" id="years" style="margin-top:6px"></div></div>
+<div><b style="font-weight:500">כמה קורסים בכל סמסטר, כולל אנגלית?</b><p class="small mut">המספרים הותאמו למספר השנים. אפשר לשנות כל סמסטר בנפרד. אפס אומר סמסטר חופשי.</p><div id="map" style="margin-top:10px"></div></div></fieldset>
+<fieldset><legend>אנגלית</legend>
+<label class="f">רמת האנגלית לפי הסיווג<select id="eng"></select></label>
+<p class="small mut" id="engn">בלי סיווג, התוכנית כוללת את כל רמות האנגלית ליתר ביטחון. צריך להשלים סיווג עד 18 נ"ז. אחרי שמקבלים אותו, מעדכנים כאן והקורסים המיותרים יוסרו.</p></fieldset>
+<fieldset><legend>בקשות אישיות</legend>
+<label class="f"><span>משהו שחשוב להתחשב בו? <span class="mut">(לא חובה)</span></span><textarea id="notes" rows="3" maxlength="1500" placeholder="למשל: מילואים בקיץ, עבודה במשרה מלאה, קושי במתמטיקה"></textarea></label>
+<p class="small mut">הבקשה נשמרת עם התוכנית, ורכזת הליווי תראה אותה אם ביקשת ליווי. היא לא משנה את השיבוץ לבד. סמסטר חופשי אפשר לסמן כהפסקה בתוך התוכנית.</p></fieldset>
+<fieldset><legend>פרטים וליווי</legend><div class="g2">
+<label class="f">שם מלא<input id="name" autocomplete="name" maxlength="80"></label>
+<label class="f">טלפון<input id="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="30"></label>
+<label class="f">מייל<input id="email" type="email" dir="ltr" autocomplete="email" maxlength="120"></label></div>
+<label class="c"><input type="checkbox" id="mentor"><span>אשמח לליווי אישי, ואני מסכימ/ה שרכזת הליווי תראה את התוכנית והפרטים שלי</span></label>
+<p class="small mut">התוכנית נשמרת בחשבון שלך. רכזת הליווי רואה אותה רק אם מסמנים כאן, ואפשר לבטל בכל רגע.</p></fieldset>
+<button class="b go" id="build">לבנות לי תוכנית</button>
+</form>
+<section class="pre" aria-live="polite"><p>סיום משוער</p><h2 id="pvEnd"></h2><p id="pvTxt" style="margin-top:6px"></p><div class="strip" id="strip" aria-hidden="true"></div><div class="lab" id="lab" aria-hidden="true"></div>
+<p class="small" style="margin-top:14px">כל משבצת היא קורס: <mark class="k-base" style="color:var(--ink)">תשתית</mark> <mark class="k-man" style="color:var(--ink)">ניהול</mark> <mark class="k-eco" style="color:var(--ink)">כלכלה</mark> <mark class="k-eng" style="color:var(--ink)">אנגלית</mark></p></section>
+</div></div></main>
+
+<style>
+.top{background:var(--sun);color:var(--sunink);padding-block:18px}.top h1{font-size:clamp(26px,4vw,38px)}.top .b{background:#fff;color:#17151c;border-color:#17151c}.top .b.go{background:#17151c;color:#fff}
+.bar{height:16px;border:2px solid #17151c;border-radius:9px;overflow:hidden;background:#fff;margin-top:12px}.bar i{display:block;height:100%;background:#17151c}
+.al{display:grid;gap:8px;margin-block:18px}.al>button{display:flex;gap:10px;text-align:start;align-items:center;border:0;background:var(--badbg);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}.al .s2{background:light-dark(#fff3b0,#4b4008)}.al .s1{background:light-dark(#eeebf2,#2b2833)}.al b{flex:none}
+.yr{margin-bottom:26px}.yr>h2{font-size:22px;margin-bottom:10px}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sem{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:130px;transition:opacity .15s}.sem.now{border:3px solid var(--ink)}.sem.brk{background:repeating-linear-gradient(135deg,transparent 0 10px,light-dark(#f0edf3,#24222b) 10px 20px)}
+.sem header{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.sem h3{font-size:18px}.sem .foot{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.sem.no>:not(.why){opacity:.4}.sem.yes{outline:3px dashed var(--ink);outline-offset:-2px}.why{font-size:13px;color:var(--bad);font-weight:500}
+.crs{border:0;border-radius:8px;padding:9px 11px;text-align:start;cursor:grab;display:grid;gap:2px;min-height:48px;color:var(--ink);width:100%}.crs:hover{box-shadow:0 0 0 2px var(--ink)}.crs b{font-weight:500;line-height:1.3}.crs small{font-size:13px}
+.crs.open{background:var(--card);border:2px dashed var(--ink)}.crs.err{box-shadow:0 0 0 3px var(--bad)}.crs.v{opacity:.75}.crs.v b::before{content:"✓ "}.crs.x{background:var(--badbg);text-decoration:line-through}
+.req{background:var(--ink);color:var(--bg);padding-block:34px;margin-top:20px}.rq{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:18px}.rq div{border-top:2px solid;padding-top:8px}.rq strong{font-size:28px;display:block;line-height:1.2}
+.mv{display:grid;gap:6px}.mv button{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;min-height:44px;padding:8px 12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--card);cursor:pointer}.mv button[aria-disabled=true]{border-style:dotted;color:var(--mut);cursor:not-allowed}.mv small{font-size:13px;text-align:end}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.sem.na{display:none}.sem{min-height:0}}
+</style>
+<div id="board" hidden><header class="top"><div class="wrap">
+<div class="row sp"><div><h1 id="hi"></h1><p id="sub" style="margin-top:4px"></p><p id="sv" class="small" role="status">נשמר.</p></div>
+<div class="row"><button class="b" id="undo">ביטול פעולה</button><button class="b" id="edit">שינוי הגדרות</button><button class="b go" id="share"></button><button class="b" id="out">יציאה</button></div></div>
+<div class="bar" role="img" id="barw"><i id="bari"></i></div></div></header>
+<main class="wrap"><section class="al" id="al" aria-label="לוח התראות"></section>
+<p class="small mut" id="tip" style="margin-bottom:16px">לוחצים על קורס כדי לראות פרטים, להזיז או לסמן תוצאה. במחשב אפשר גם לגרור. סמסטר שבו אי אפשר לשבץ את הקורס ייצבע דהוי ויוסבר למה.</p>
+<div id="yrs"></div></main>
+<section class="req"><div class="wrap"><h2>דרישות התואר מול התוכנית שלך</h2><div class="rq" id="rq"></div>
+<p style="margin-top:20px;max-width:75ch">עוד דברים שלא מופיעים כקורס: הדרכה ביבליוגרפית בספרייה לפני קורס מתקדם, וקורס תוכן באנגלית לפי הדרישות שחלות עליך. קורסי האנגלית מחושבים לפי הסיווג שבחרת ונספרים במספר הקורסים בסמסטר.</p>
+<p class="small" style="margin-top:12px;max-width:75ch">כלי עזר לתכנון, לא אתר רשמי של האוניברסיטה הפתוחה. הכללים לקוחים מ<a href="https://academic.openu.ac.il/Economics/economy/program/07.aspx">תוכנית הלימודים בידיעון תשפ"ז</a> ומדפי הקורסים, נכון ל-27.12.2026. לפני הרשמה חשוב לבדוק את תנאי הקבלה ואת היצע הקורסים באתר.</p></div></section></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dc"></div></dialog><div id="toast" role="status"></div>
+</div><script src="lib/supabase.js"></script><script src="config.js"></script><script src="core.js"></script><script src="cloud.js"></script><script>
+window.startPlanner=()=>{
+const $=i=>document.getElementById(i),E=Core.esc,KEY='mk-plan-v1',now=Core.curSem();let S=null,draft=null,hist=[];
+const PACE={3:[4,4,3],3.5:[4,4,2],4:[3,3,2],5:[3,3,1],6:[2,2,2],7:[2,2,1]};
+let saveOk=true;const save=()=>MK.save(S);
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),4500)};
+const commit=(N,m)=>{hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();S=N;S.updated=Date.now();save();draw();if(m)toast(m)};
+const close=()=>$('dlg').open&&$('dlg').close();
+const show=h=>{$('dc').innerHTML=h+'<button class="b" data-close>סגירה</button>';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+
+// ---- setup
+let past={},past0='{}',hasPast=false,free=true;
+const left=()=>{const T=Core.clone(draft);if(hasPast)Core.setPast(T,past);Core.plan(T);return T.items.filter(i=>i.st==='p').length};
+const dist=n=>{const a=Math.ceil(n*3/8),b=Math.ceil((n-a)*3/5);return[a,b,n-a-b].map(x=>Math.min(7,x))};
+const YP=[1,1.5,2,2.5,3,3.5,4,5];
+const paceFor=y=>hasPast?dist(Math.max(1,Math.ceil(left()/y))):[...(PACE[y]||dist(Math.ceil(32/y)))];
+const refit=()=>{if(!free)return;if(hasPast){const w=left()/8;draft.years=YP.reduce((a,b)=>Math.abs(b-w)<Math.abs(a-w)?b:a)}else draft.years=4;draft.pace=paceFor(draft.years);draft.caps={}};
+const setup=()=>{draft=S?Core.clone(S):Core.blank();if(!S)draft.pace=[...PACE[4]];past=S?Core.pastOf(S):{};past0=JSON.stringify(past);hasPast=Object.keys(past).length>0;free=!S;draft.caps={...draft.caps};if(draft.gentle){draft.caps[draft.start]=Core.cap(draft,draft.start);draft.gentle=false}
+ $('setup').hidden=false;$('board').hidden=true;
+ const st=[];for(let k=Math.min(now,draft.start);k<now+7;k++)st.push(k);
+ $('start').innerHTML=st.map(k=>`<option value="${k}">${Core.semName(k)} (${Core.semSeason(k)})</option>`).join('');$('start').value=draft.start;
+ $('eng').innerHTML='<option value="-1">עוד לא סווגתי</option>'+Core.ENG.map((e,i)=>`<option value="${i}">${e}</option>`).join('')+'<option value="5">יש לי פטור</option>';$('eng').value=draft.eng;
+ pastList();
+ for(const k of['notes','name','phone','email'])$(k).value=draft[k];if(!draft.email)$('email').value=draft.email=MK.email||'';$('mentor').checked=draft.mentor;
+ $('build').textContent=S?'לעדכן את התוכנית':'לבנות לי תוכנית';form();scrollTo(0,0)};
+const pastList=()=>{const G=[['תשתית',Core.REQ.filter(n=>Core.C[n].f==='base')],['ניהול, חובה',Core.REQ.filter(n=>Core.C[n].f==='man')],['כלכלה, חובה',Core.REQ.filter(n=>Core.C[n].f==='eco')],['קורסי בחירה',Object.keys(Core.C).map(Number).filter(n=>!Core.REQ.includes(n)).sort((a,b)=>Core.C[a].n.localeCompare(Core.C[b].n,'he'))],['עבודות סמינריוניות',[1,2]]];
+ const nm=n=>n===1?'עבודה סמינריונית בניהול':n===2?'עבודה סמינריונית בכלכלה':n>=100&&n<110?'אנגלית – '+Core.ENG[n-100]:Core.C[n].n;if(draft.eng>=0&&draft.eng<5)G.push(['אנגלית',[100+draft.eng]]);
+ const op=new Set([...$('pastl').querySelectorAll('details[open]')].map(d=>d.dataset.g)),fresh=!$('pastl').innerHTML;
+ $('pastl').innerHTML=G.map(([g,L],j)=>{const c=L.filter(n=>past[n]).length;return`<details data-g="${j}" ${fresh?(j<3||c?'open':''):op.has(''+j)?'open':''}><summary>${g}${c?` (${c} מתוך ${L.length})`:''}</summary>${L.map(n=>`<div class="pr"><span>${nm(n)}${n>999?` <span class="small mut">${n}</span>`:''}</span><div class="seg">${[['v','עברתי'],['r','לומדים עכשיו']].map(([k,t])=>n>=100&&n<110&&k==='v'?'':`<button type="button" data-w="${n},${k}" aria-pressed="${past[n]===k}" aria-label="${t}: ${nm(n)}">${t}</button>`).join('')}</div></div>`).join('')}</details>`}).join('')};
+const form=()=>{document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.h==='1')===hasPast));$('past').hidden=!hasPast;$('startl').textContent=hasPast?'מאיזה סמסטר לתכנן את ההמשך?':'מתי מתחילים?';$('yearl').textContent=hasPast?'בכמה שנים נוח לסיים את מה שנשאר?':'בכמה שנים נוח לסיים?';
+ $('years').innerHTML=(hasPast?YP:Object.keys(PACE).sort((a,b)=>a-b)).map(y=>`<button type="button" data-y="${y}" aria-pressed="${+y===+draft.years}">${y}</button>`).join('');
+preview()};
+const from=T=>T.items.some(i=>i.st==='r'&&i.s===now)||T.now?.length?Math.max(T.start,now+1):T.items.some(i=>i.st==='v'&&i.s>=0)?Math.max(T.start,now):T.start;
+const map=(T,e)=>{let h='';for(let y=Math.floor(T.start/3);y<=Math.floor(e/3);y++){h+=`<div class="my"><h3>שנת ${y}</h3>`;for(let t=0;t<3;t++){const k=y*3+t,n=T.breaks.includes(k)?0:Core.cap(T,k),l=Core.load(T,k),nm='סמסטר '+Core.TERM[t];
+  h+=k<T.start?`<div class="mc off"><span>${nm}</span></div>`:`<div class="mc ${n?'':'zero'} ${k>e?'end':''}"><span>${nm}</span><output>${n}</output><small>${k>e?'אחרי הסיום':!n?'חופשי':l!==n?'שובצו '+l:''}</small><div><button type="button" data-c="${k},1" aria-label="עוד קורס, ${nm} ${y}">+</button><button type="button" data-c="${k},-1" aria-label="פחות קורס, ${nm} ${y}">−</button></div></div>`}h+='</div>'}$('map').innerHTML=h};
+const preview=()=>{$('engn').hidden=draft.eng!==-1;const T=Core.clone(draft);if(hasPast)Core.setPast(T,past);Core.plan(T,from(T));
+ const pv=T.items.filter(i=>i.st==='v'),pr=T.items.filter(i=>i.st==='r'),want=Object.keys(past).length;$('pastn').textContent=want?`עברת ${pv.length} (${Core.totals(T).got} נ"ז)${pr.length?`, לומדים עכשיו ${pr.length}`:''}. נשארו ${T.items.length-pv.length-pr.length}.`+(want>pv.length+pr.length?' חלק מקורסי הבחירה שסימנת הם מעבר למה שהתואר דורש, ולכן לא נספרו.':''):'עוד לא סימנת קורסים.';
+ const e=Core.lastSem(T),n=e-T.start+1;map(T,e);
+ $('pvEnd').textContent=`${Core.semSeason(e)} ${Math.floor(e/3)}`;const y=(n/3).toFixed(1).replace('.0','');
+ $('pvTxt').textContent=`בערך ${y} שנים, ${n} סמסטרים, ${T.items.filter(i=>i.s>=T.start).length} קורסים ועבודות, כולל אנגלית`+(n/3>draft.years+.4?`. זה יותר מ-${draft.years} שנים. כדי לסיים מהר יותר צריך להוסיף קורסים לסמסטר.`:'');
+ const ks=[];for(let k=T.start;k<=e;k++)ks.push(k);
+ $('strip').innerHTML=ks.map(k=>'<div>'+T.items.filter(i=>i.s===k).map(i=>`<i class="k-${Core.info(i).f}"></i>`).join('')+'</div>').join('');
+ $('lab').innerHTML=ks.map(k=>`<span>${k%3===0||k===ks[0]?"'"+String(Math.floor(k/3)).slice(2):''}</span>`).join('')};
+$('form').addEventListener('click',e=>{const y=e.target.dataset.y,c=e.target.dataset.c;const H=e.target.dataset.h,W=e.target.dataset.w;
+ if(H){hasPast=H==='1';refit();form();return}
+ if(W){const[n,k]=W.split(',');past[n]===k?delete past[n]:past[n]=k;pastList();refit();form();$('pastl').querySelector(`[data-w="${W}"]`)?.focus();return}
+ if(y){free=false;draft.years=+y;draft.pace=paceFor(+y);draft.caps={};form();$('years').querySelector('[aria-pressed=true]').focus()}
+ if(c){free=false;const[k,d]=c.split(',').map(Number),v=Math.max(0,Math.min(8,(draft.breaks.includes(k)?0:Core.cap(draft,k))+d));draft.breaks=draft.breaks.filter(b=>b!==k);draft.caps[k]=v;preview();$('map').querySelector(`[data-c="${c}"]`)?.focus()}});
+$('form').addEventListener('input',e=>{const oe=draft.eng;draft.start=+$('start').value;draft.eng=+$('eng').value;draft.mentor=$('mentor').checked;
+ for(const k of['notes','name','phone','email'])draft[k]=$(k).value.trim();for(const n in past)if(n>=100&&n<110&&+n!==100+draft.eng)delete past[n];if(oe!==draft.eng){pastList();refit();form()}else preview()});
+const sig=s=>JSON.stringify([s.start,s.pace,s.caps||{},s.breaks,s.eng]);
+$('form').addEventListener('submit',e=>{e.preventDefault();const same=S&&sig(S)===sig(draft)&&JSON.stringify(hasPast?past:{})===past0;
+ if(S&&!same&&S.items.length){show(`<h2 id="dt">לסדר את התוכנית מחדש?</h2><p>שינוי הקצב, נקודת ההתחלה או האנגלית יסדר מחדש את הקורסים שעדיין מתוכננים. קורסים שסומנו כרשומים או שעברת יישארו במקומם, וגם קורסי הבחירה שבחרת יישמרו.</p><button class="b go" data-re>לסדר מחדש</button>`);return}
+ finish(same)});
+const finish=same=>{const N=draft;if(!same){Core.setPast(N,hasPast?past:{});Core.plan(N,from(N))}if(S)hist.push(JSON.stringify(S));S=N;S.updated=Date.now();save();board();toast(same?'הפרטים נשמרו':'התוכנית מוכנה. אפשר להזיז ולשנות.')};
+
+// ---- board
+const board=()=>{$('setup').hidden=true;$('board').hidden=false;draw();scrollTo(0,0)};
+const sub=(d,it)=>[d.num,d.c?d.c+' נ"ז':'',d.l==='a'?'מתקדם':'',it.st==='r'?'רשום':'',it.st==='x'?'לא עבר':''].filter(Boolean).join(' · ');
+const draw=()=>{const{hard,soft}=Core.check(S),T=Core.totals(S),end=Core.lastSem(S);
+ $('hi').textContent=S.name?`התוכנית של ${S.name}`:'התוכנית שלך';$('sub').textContent=`סיום מתוכנן: ${Core.semName(end)} (${Core.semSeason(end)}). הושלמו ${T.got} מתוך ${Math.max(124,T.all)} נ"ז.`+(saveOk?'':' השמירה בדפדפן לא זמינה, כדאי להעתיק את הקוד.');
+ $('bari').style.width=Math.min(100,T.got/Math.max(124,T.all)*100)+'%';$('barw').setAttribute('aria-label',`הושלמו ${T.got} נקודות זכות`);$('undo').disabled=!hist.length;$('share').textContent=S.mentor?'הרכזת רואה את התוכנית':'לשלוח לרכזת הליווי';
+ const A=Core.alerts(S);const nb=S.items.filter(i=>hard[i.i]&&i.st==='p').length;$('al').innerHTML=(nb?`<div class="row"><b>${nb===1?'קורס אחד לא עומד':nb+' קורסים לא עומדים'} בכללים.</b><span class="b go sm" role="button" tabindex="0" id="fix">לסדר אוטומטית</span></div>`:'')+A.slice(0,6).map(a=>`<button class="s${a.sev}" data-id="${a.id||''}"><b>${['','לידיעה','לטיפול','דחוף'][a.sev]}</b><span>${E(a.t)}</span></button>`).join('')+(A.length>6?`<p class="small mut">ועוד ${A.length-6} התראות</p>`:'');
+ if($('fix'))$('fix').onclick=()=>{const N=Core.settle(Core.clone(S)),n=N.items.filter(x=>x.s!==S.items.find(o=>o.i===x.i).s).length,l=Object.keys(Core.check(N).hard).length;commit(N,n+' קורסים הוזזו.'+(l?' נשארו '+l+' שצריך לטפל בהם ידנית.':' הכול עומד בכללים.'))};if($('fix'))$('fix').onkeydown=e=>{if(e.key==='Enter')$('fix').click()};
+ const y0=Math.floor(S.start/3),y1=Math.floor((end+1)/3);let h='';const dn=S.items.filter(i=>i.s===-1);
+ if(dn.length)h+=`<section class="yr"><h2>הושלם לפני התוכנית</h2><div class="cols">${dn.map(i=>card(i,hard,soft)).join('')}</div></section>`;
+ for(let y=y0;y<=y1;y++){h+=`<section class="yr"><h2>שנת ${y}</h2><div class="cols">`;for(let t=0;t<3;t++){const k=y*3+t,its=S.items.filter(i=>i.s===k),br=S.breaks.includes(k),cr=its.reduce((a,i)=>a+Core.info(i).c,0);
+  if(k<S.start&&!its.length){h+='<div class="sem na" style="opacity:.35"><h3>סמסטר '+Core.TERM[t]+'</h3></div>';continue}
+  h+=`<div class="sem ${k===now?'now':''} ${br?'brk':''}" data-k="${k}"><header><h3>סמסטר ${Core.TERM[t]}${k===now?' (עכשיו)':''}</h3><span class="small mut">${br?'הפסקה':cr?cr+' נ"ז':''}</span></header><p class="why" hidden></p>${its.map(i=>card(i,hard,soft)).join('')}<div class="foot">${its.some(i=>i.st==='p')&&!br?`<button class="b sm" data-reg="${k}">נרשמתי לסמסטר</button>`:''}${its.some(i=>i.st!=='p')?'':`<button class="b sm" data-brk="${k}">${br?'ביטול הפסקה':'סמסטר חופשי'}</button>`}</div></div>`}h+='</div></section>'}
+ $('yrs').innerHTML=h;
+ $('rq').innerHTML=[['סך הכול',T.all,124],['חובה ותשתית',T.req,80],['בחירה בניהול',T.man,12],['בחירה בכלכלה',T.eco,15],['נקודות מתקדמות',T.adv,24],['סמינריונים',T.semi,12]].map(([n,a,b])=>`<div>${n}<strong>${a} <small style="font-size:16px;font-weight:400">מתוך ${b}</small></strong><span class="small">${a>=b?'מתקיים בתוכנית':'חסרות '+(b-a)+' נ"ז'}</span></div>`).join('')+`<div>קורסי בחירה שעוד לא נבחרו<strong>${T.open}</strong><span class="small">${T.open?'הניקוד שלהם משוער':'הכול נבחר'}</span></div>`};
+const card=(i,hard,soft)=>{const d=Core.info(i);return`<button class="crs k-${d.f} ${d.open?'open':''} ${hard[i.i]?'err':''} ${i.st}" draggable="${i.st==='p'||i.st==='x'}" data-id="${i.i}"><b>${E(d.n)}</b><small>${d.open?'יש לבחור קורס':sub(d,i)}</small>${hard[i.i]?`<small class="why">${E(hard[i.i][0])}</small>`:soft[i.i]?`<small>${E(soft[i.i][0])}</small>`:''}</button>`};
+
+// ---- course dialog
+const semList=()=>{const a=[];for(let k=S.start;k<=Core.lastSem(S)+3;k++)a.push(k);return a};
+const names=ids=>ids.map(j=>Core.info(S.items.find(x=>x.i===j)).n).join(', ');
+const course=id=>{const it=S.items.find(x=>x.i===id);if(!it)return;const d=Core.info(it),nm=q=>[].concat(q).map(x=>Core.C[x].n).join(' או ');
+ let h=`<div><h2 id="dt">${E(d.n)}</h2><p class="mut" style="margin-top:4px">${[d.num,Core.FIELD[d.f],d.c?d.c+' נ"ז'+(d.open?' (משוער)':''):'',Core.L[d.l]?'רמה '+Core.L[d.l]:'',Core.semName(it.s)].filter(Boolean).join(' · ')}</p></div>`;
+ if(d.pre||d.rec||d.u||d.note||d.sems)h+=`<div class="small">${d.pre?`<p><b>תנאי קבלה:</b> ${d.pre.map(nm).join(', ')}</p>`:''}${d.rec?`<p><b>ידע מומלץ:</b> ${d.rec.map(nm).join(', ')}</p>`:''}${d.sems?`<p><b>מוצע ב:</b> ${d.sems.length?d.sems.map(Core.semName).join(', '):'לא מוצע עד '+Core.semName(Core.KNOWN[1])}</p>${d.sems.length&&!d.last?`<p class="mut">מ-2029 האוניברסיטה עוד לא פרסמה היצע, ולכן ההנחה היא אותם סמסטרים.</p>`:''}`:''}${d.u?'<p><b>שימו לב:</b> תנאי הקבלה של הקורס הזה עוד לא הוזנו כאן. צריך לבדוק אותם באתר.</p>':''}${d.note?`<p>${E(d.note)}</p>`:''}</div>`;
+ if(d.num)h+=`<a href="https://www.openu.ac.il/courses/${d.num}.htm">דף הקורס באתר האוניברסיטה</a>`;
+ if(d.slot)h+=`<button class="b ${d.open?'go':''}" data-pick="${id}">${d.open?'לבחור קורס':'להחליף קורס'}</button>`;
+ if(!d.open&&it.s>=0)h+=`<div><h3 style="margin-bottom:8px">מה המצב?</h3><div class="seg">${Object.entries(Core.ST).map(([k,v])=>`<button data-st="${id},${k}" aria-pressed="${it.st===k}">${v}</button>`).join('')}</div></div>`;
+ if(it.st==='x')h+=`<button class="b go" data-retry="${id}">לשבץ מחדש אוטומטית</button>`;
+ if(it.st==='p'||it.st==='x')h+=`<div><h3 style="margin-bottom:8px">להזיז לסמסטר אחר</h3><div class="mv">${semList().filter(k=>k!==it.s).map(k=>{const t=Core.tryMove(S,id,k),no=!!t.no,ld=Core.load(S,k);return`<button data-mv="${id},${k}" ${no?'aria-disabled="true"':''}><span>${Core.semName(k)}</span><small>${no?E(t.no):t.moved.length?'יזיז גם: '+E(names(t.moved)):t.soft.length?E(t.soft[0]):ld+' קורסים כרגע'}</small></button>`}).join('')}</div></div>`;
+ show(h)};
+const nameIn=(N,ids)=>ids.map(j=>{const x=N.items.find(y=>y.i===j);return Core.info(x).n+' ל-'+Core.semName(x.s)});
+// Every move or choice goes through here: refused, asked about, or done
+const place=(id,k,p,sure)=>{const t=Core.tryMove(S,id,k,p);if(t.no){show(`<h2 id="dt">אי אפשר לשבץ ב-${Core.semName(k)}</h2><p>${E(t.no)}</p>`);return}
+ if(!sure&&(t.moved.length||t.soft.length)){show(`<h2 id="dt">לשבץ ב-${Core.semName(k)}?</h2>${t.soft.length?`<div><b>חסר ידע מומלץ</b>${t.soft.map(x=>`<p>${E(x)}</p>`).join('')}</div>`:''}${t.moved.length?`<div><b>קורסים שתלויים בזה יזוזו:</b>${nameIn(t.N,t.moved).map(x=>`<p>${E(x)}</p>`).join('')}</div>`:''}${t.over.length?`<p><b>עומס מעל הקצב שבחרת:</b> ${t.over.map(Core.semName).join(', ')}</p>`:''}<button class="b go" data-sure="${id},${k},${p||''}">כן, לשבץ</button>`);return}
+ close();const it=t.N.items.find(x=>x.i===id);commit(t.N,(p?Core.C[p].n+' שובץ':'הקורס הוזז')+' ל-'+Core.semName(it.s)+(Core.load(t.N,k)>Core.cap(t.N,k)?'. הסמסטר עמוס יותר מהקצב שבחרת.':'.'))};
+const pick=(id,q='')=>{const it=S.items.find(x=>x.i===id),d=Core.info(it),taken=S.items.filter(x=>x.i!==id).map(Core.numOf);
+ const L=d.slot.list.filter(n=>!taken.includes(n)&&Core.C[n].sems.length).map(n=>{const c=Core.C[n],first=Core.tryMove(S,id,it.s,n);let k=it.s,t=first;if(t.no)for(k=it.s+1;k<it.s+10;k++){t=Core.tryMove(S,id,k,n);if(!t.no)break}return{n,c,k,no:t.no?first.no:''}}).sort((a,b)=>!!a.no-!!b.no||a.k-b.k);
+ show(`<div><h2 id="dt">${E(d.slot.n)}</h2><p class="mut">מתוכנן ל-${Core.semName(it.s)}. קורסים שכבר נמצאים בתוכנית לא מופיעים.</p></div><input id="q" type="search" placeholder="חיפוש לפי שם או מספר" aria-label="חיפוש קורס"><div class="mv" id="pl">${L.map(o=>`<button data-choose="${id},${o.n},${o.k}" ${o.no?'aria-disabled="true"':''} data-t="${E(o.c.n+o.n)}"><span>${E(o.c.n)}<br><small class="mut">${o.n} · ${o.c.c} נ"ז · ${Core.L[o.c.l]}</small></span><small>${o.no?E(o.no):(o.k!==it.s?'יעבור ל-'+Core.semName(o.k):'מתאים לסמסטר')+(o.c.u?'<br>לבדוק תנאי קבלה':'')}</small></button>`).join('')}</div>${d.open?'':`<button class="b" data-unpick="${id}">להשאיר פתוח בינתיים</button>`}`);
+ $('q').oninput=e=>$('pl').querySelectorAll('button').forEach(b=>b.hidden=!b.dataset.t.includes(e.target.value.trim()))};
+const share=()=>show(S.mentor?`<h2 id="dt">התוכנית משותפת עם רכזת הליווי</h2><p>כל שינוי שלך מגיע אליה אוטומטית. היא יכולה גם לעדכן סטטוס ולהתאים את התוכנית, והשינוי יופיע אצלך.</p><button class="b" data-mentor="0">להפסיק לשתף</button>`:`<h2 id="dt">לשלוח לרכזת הליווי?</h2><p>היא תראה את התוכנית, את הפרטים שמילאת ואת הבקשות האישיות, ותקבל כל עדכון. אפשר להפסיק בכל רגע.</p>${S.name&&(S.phone||S.email)?'':'<p class="why">כדאי להוסיף שם וטלפון ב"שינוי הגדרות", כדי שהיא תוכל ליצור איתך קשר.</p>'}<button class="b go" data-mentor="1">כן, לשלוח</button>`);
+$('share').onclick=share;$('edit').onclick=setup;$('undo').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());save();draw();toast('הפעולה בוטלה')}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if('close'in x)close();
+ else if(b.getAttribute('aria-disabled')==='true')toast(b.querySelector('small:last-child').textContent);
+ else if(x.mv){const[i,k]=x.mv.split(',');place(i,+k)}
+ else if(x.sure){const[i,k,p]=x.sure.split(',');place(i,+k,p?+p:undefined,true)}
+ else if(x.pick)pick(x.pick);
+ else if(x.choose){const[i,n,k]=x.choose.split(',').map((v,j)=>j?+v:v);place(i,k,n)}
+ else if(x.unpick){const N=Core.clone(S);delete N.items.find(y=>y.i===x.unpick).p;close();commit(N)}
+ else if(x.st){const[i,s]=x.st.split(',');const why=s==='r'&&Core.check(S).hard[i];if(why)return toast('אי אפשר לסמן הרשמה. '+why[0]);const N=Core.mark(Core.clone(S),i,s);commit(N,s==='v'?'כל הכבוד!':s==='x'?'סומן. אפשר לשבץ מחדש בלחיצה.':'עודכן');s==='x'?course(i):close()}
+ else if(x.retry){close();const N=Core.retry(Core.clone(S),x.retry);commit(N,'הקורס שובץ ל-'+Core.semName(N.items.find(y=>y.i===x.retry).s)+' והקורסים שתלויים בו הותאמו')}
+ else if(x.reg){const N=Core.clone(S),H=Core.check(S).hard;N.items.forEach(i=>{if(!H[i.i]&&i.s===+x.reg&&i.st==='p'&&!Core.info(i).open)i.st='r'});commit(N,N.items.some(i=>i.s===+x.reg&&H[i.i])?'סומן. קורסים שלא עומדים בתנאים לא סומנו.':'סומן כרשום')}
+ else if(x.brk){const N=Core.clone(S),k=+x.brk;if(N.breaks.includes(k))N.breaks=N.breaks.filter(y=>y!==k);else{N.breaks.push(k);Core.settle(N)}commit(N,N.breaks.includes(k)?'הסמסטר חופשי. הקורסים עברו הלאה.':'ההפסקה בוטלה')}
+ else if('re'in x){close();finish(false)}
+ else if(x.mentor){const N=Core.clone(S);N.mentor=x.mentor==='1';close();commit(N,N.mentor?'התוכנית נשלחה לרכזת הליווי':'הרכזת כבר לא רואה את התוכנית')}
+ else if(x.id&&!$('board').hidden)course(x.id)});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))close()});
+// ---- drag
+let dr=null;const semOf=e=>e.target.closest?.('.sem[data-k]');
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.crs');if(!c)return;dr=c.dataset.id;e.dataTransfer.setData('text/plain',dr);e.dataTransfer.effectAllowed='move';
+ setTimeout(()=>document.querySelectorAll('.sem[data-k]').forEach(s=>{const t=Core.tryMove(S,dr,+s.dataset.k),p=s.querySelector('.why');s.classList.add(t.no?'no':'yes');if(t.no){p.textContent=t.no;p.hidden=false}}))});
+document.addEventListener('dragover',e=>{if(dr&&semOf(e))e.preventDefault()});
+document.addEventListener('drop',e=>{const s=semOf(e);if(!dr||!s)return;e.preventDefault();const i=dr,k=+s.dataset.k;dr=null;if(S.items.find(x=>x.i===i).s!==k)place(i,k);draw()});
+document.addEventListener('dragend',()=>{dr=null;if(S)draw()});
+S=MK.plan;MK.status=t=>{$('sv').textContent=t};MK.remoteChanged=P=>{hist.push(JSON.stringify(S));S=P;if($('setup').hidden){close();draw();toast('התוכנית עודכנה')}else if(S)setup()};$('out').onclick=()=>MK.leave();S?board():setup();
+};
+Cloud.student();
+</script></body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דשבורד ליווי סטודנטים</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap"><link rel="stylesheet" href="style.css"></head><body><style>#gate{background:var(--sun);color:var(--sunink);min-height:100vh;display:grid;place-items:center;padding:24px 16px}.gate{background:var(--bg);color:var(--ink);border-radius:14px;padding:28px;width:min(440px,100%);display:grid;gap:16px}.gate h1{font-size:30px}.gate form{display:grid;gap:14px}label.f{display:grid;gap:5px;font-weight:500}label.c{display:flex;gap:10px}label.c input{width:22px;min-height:22px;height:22px;flex:none}.why{color:var(--bad);font-weight:500}.gate .why:empty{display:none}body:has(#gate) .app{display:none}</style><div class="app">
+<style>
+.top{background:var(--sun);color:var(--sunink);padding-block:22px 0}.top h1{font-size:clamp(28px,4vw,42px)}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-block:20px}.kpi div{border-top:2px solid #17151c;padding-top:8px}.kpi strong{display:block;font-size:clamp(28px,5vw,46px);line-height:1.05}
+.tabs{display:flex;gap:4px;overflow-x:auto}.tabs button{flex:none;border:0;background:none;color:#17151c;padding:12px 16px;min-height:48px;cursor:pointer;border-radius:10px 10px 0 0;font-weight:500}.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:22px 60px}.panel{display:grid;gap:18px}.note{background:light-dark(#fff3b0,#4b4008);border-radius:8px;padding:12px 14px}
+.st{display:grid;grid-template-columns:1.4fr 1.1fr 1.6fr 1.3fr;gap:14px;align-items:center;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:13px 6px;min-height:64px;cursor:pointer}.st:hover{background:light-dark(#fff8cf,#2b2833)}
+.pb{height:10px;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink)}.bad{color:var(--bad);font-weight:700}
+.a{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:8px;padding:10px 14px;background:light-dark(#eeebf2,#2b2833)}.a.s3{background:var(--badbg)}.a.s2{background:light-dark(#fff3b0,#4b4008)}.a a,.a .nm{font-weight:700;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}label.f{display:grid;gap:5px;font-weight:500}
+.drop{border:2.5px dashed var(--ink);border-radius:14px;padding:34px 20px;text-align:center;display:grid;gap:12px;justify-items:center}.drop.on{background:var(--sun);color:var(--sunink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:100%}td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap;font-size:14px}th select{min-width:130px}
+.sm2 h3{font-size:17px;margin:12px 0 6px}.ln{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;margin-bottom:5px}.ln select{min-height:40px;padding:5px 8px}
+.k-man{background:var(--man)}.k-eco{background:var(--eco)}.k-base{background:var(--base)}.k-eng{background:var(--eng)}.k-any{border:2px dashed var(--ink)}
+dialog{width:min(780px,calc(100vw - 24px))}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.a{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="wrap"><div class="row sp"><h1>הסטודנטים שלי</h1><button class="b" id="out" style="background:#fff;color:#17151c;border-color:#17151c">יציאה</button></div><p id="when" style="margin-top:4px"></p><div class="kpi" id="kpi"></div>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-tab="students">סטודנטים</button><button role="tab" data-tab="alerts">לוח התראות</button><button role="tab" data-tab="add">הוספה והזמנה</button><button role="tab" data-tab="import">קליטת אקסל</button></div></div></header>
+<main class="wrap"><p class="note" id="mode" style="margin-bottom:16px">טוען את הנתונים…</p>
+<section class="panel" id="p-students"><div class="row"><input id="q" type="search" placeholder="חיפוש לפי שם, מייל או טלפון" aria-label="חיפוש סטודנט" style="flex:1 1 220px"><select id="flt" aria-label="סינון לפי ליווי" style="flex:0 1 200px"></select><button class="b" id="exp" hidden>ייצוא לאקסל</button></div><div id="list"></div></section>
+<section class="panel" id="p-alerts" hidden></section>
+<section class="panel" id="p-add" hidden>
+<div class="g2" style="align-items:start"><form class="panel" id="newf"><h2>סטודנט חדש</h2><div class="g2"><label class="f">שם מלא<input id="nn" required></label><label class="f">טלפון<input id="np" dir="ltr" type="tel"></label><label class="f">מייל<input id="ne" dir="ltr" type="email"></label><label class="f">מספר סטודנט<input id="ns" dir="ltr"></label></div><button class="b go">להוסיף ולהכין הזמנה</button></form></div></section>
+<section class="panel" id="p-import" hidden><div class="drop" id="drop"><h2>גוררים לכאן קובץ אקסל</h2><p>רשימת סטודנטים, הרשמות לסמסטר או ציונים. גם קובץ גולמי, עם שורות כותרת מיותרות או סדר עמודות אחר.</p><input type="file" id="file" accept=".xlsx,.xls,.csv" aria-label="בחירת קובץ" style="max-width:360px"></div><div id="map" class="panel"></div></section>
+</main><dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dc"></div></dialog><div id="toast" role="status"></div>
+</div><script src="lib/supabase.js"></script><script src="config.js"></script><script src="core.js"></script><script src="cloud.js"></script><script>
+window.startDash=()=>{
+const $=i=>document.getElementById(i),E=Core.esc,now=Core.curSem(),LINK=new URL('./',location.href).href;
+const STG={lead:'נשלח קישור',wants:'מבקש ליווי',active:'בליווי',none:'ללא ליווי'};
+let R=new Map(),db=null,demo=false,tab='students',cur=null,xl=null,lastImport=null,dl=null;const real=()=>db&&!demo;
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5000)};
+const close=()=>{cur=null;$('dlg').open&&$('dlg').close()};$('dlg').addEventListener('close',()=>{cur=null});
+const show=h=>{$('dc').innerHTML=h+'<button class="b" data-close>סגירה</button>';if(!$('dlg').open)$('dlg').showModal()};
+const plan=r=>{try{return r.plan?JSON.parse(r.plan):null}catch(e){return null}};
+const rec=o=>({name:'',sid:'',email:'',phone:'',stage:'active',plan:'',notes:'',dismissed:[],log:[],created:Date.now(),...o});
+let chain=Promise.resolve();const pend=new Map();const done=(id,v)=>{if(pend.get(id)===v)pend.delete(id)};
+const put=(id,r)=>{R.set(id,r);const live=real();if(live){pend.set(id,r);chain=chain.then(()=>pend.get(id)===r?db.doc('students/'+id).set(r):0).then(()=>done(id,r)).catch(e=>toast('השמירה נכשלה: '+(e&&e.message||'נסי שוב')))}return chain};
+const del=id=>{R.delete(id);if(real()){pend.set(id,0);chain=chain.then(()=>db.doc('students/'+id).delete()).then(()=>done(id,0)).catch(()=>toast('המחיקה נכשלה'))}};
+const nid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const log=(r,t)=>{r.log=[{t:Date.now(),x:t},...(r.log||[])].slice(0,40)};
+const alertsOf=(id,r)=>{const S=plan(r);let a=S?Core.alerts(S):[{sev:r.stage==='active'||r.stage==='wants'?2:1,key:'noplan',t:'עוד אין תוכנית לימודים'}];if(r.stage==='wants')a.unshift({sev:2,key:'wants',t:'ביקש/ה ליווי אישי, צריך ליצור קשר'});return a.filter(x=>!(r.dismissed||[]).includes(x.key)).map(x=>({...x,sid:id,r}))};
+const every=()=>[...R].flatMap(([id,r])=>r.stage==='none'?[]:alertsOf(id,r)).sort((a,b)=>b.sev-a.sev);
+
+const draw=()=>{const A=every(),v=[...R.values()],act=v.filter(r=>r.stage==='active').length;
+ $('when').textContent=`ניהול וכלכלה. הסמסטר הנוכחי: ${Core.semName(now)}`;
+ $('kpi').innerHTML=[['סטודנטים',v.length],['בליווי אישי',act],['התראות דחופות',A.filter(a=>a.sev===3).length],['לטיפול',A.filter(a=>a.sev===2).length]].map(([n,x])=>`<div><strong>${x}</strong>${n}</div>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===tab);$('p-'+b.dataset.tab).hidden=b.dataset.tab!==tab});
+ list();const by=A;
+ $('p-alerts').innerHTML=(by.length?by.slice(0,150).map((a,i)=>`<div class="a s${a.sev}"><b>${['','לידיעה','לטיפול','דחוף'][a.sev]}</b><div><button class="nm" data-open="${E(a.sid)}">${E(a.r.name||'ללא שם')}</button><br>${E(a.t)}</div><div class="row"><button class="b sm" data-msg="${E(a.sid)}" data-key="${E(a.key)}">הודעה</button><button class="b sm" data-dis="${E(a.sid)}" data-key="${E(a.key)}">טופל</button></div></div>`).join(''):`<p>${R.size?'אין התראות פתוחות.':'כשיהיו סטודנטים, ההתראות שלהם יופיעו כאן.'}</p>`)};
+const list=()=>{const q=$('q').value.trim(),f=$('flt').value;const L=[...R].filter(([,r])=>(!f||r.stage===f)&&(!q||[r.name,r.email,r.phone,r.sid].join(' ').includes(q))).map(([id,r])=>({id,r,S:plan(r),A:alertsOf(id,r)})).sort((a,b)=>(b.A[0]?.sev||0)-(a.A[0]?.sev||0)||a.r.name.localeCompare(b.r.name,'he'));
+ $('exp').hidden=!(dl&&R.size);
+ $('list').innerHTML=!R.size?`<div class="panel" style="padding-block:30px;justify-items:start"><h2>עוד אין סטודנטים</h2><p>סטודנטים שיבקשו ליווי באתר יופיעו כאן לבד. אפשר גם להוסיף סטודנט או לקלוט אקסל. כדי להתרשם קודם, יש נתוני דוגמה.</p><div class="row"><button class="b go" data-go="add">להוסיף סטודנט</button><button class="b" data-demo>להציג נתוני דוגמה</button></div></div>`:
+ L.map(({id,r,S,A})=>{const T=S&&Core.totals(S),k=S&&S.items.filter(i=>i.s>=now&&i.st!=='v'&&i.s>=0).map(i=>i.s).sort((a,b)=>a-b)[0],c=k!==undefined&&S?S.items.filter(i=>i.s===k&&i.st!=='v'):[];
+ const pc=T?Math.min(100,T.got/Math.max(124,T.all)*100):0,u=A.filter(a=>a.sev===3).length;return`<button class="st" data-open="${E(id)}"><span><b>${E(r.name||'ללא שם')}</b><br><span class="small mut">${STG[r.stage]||''}</span></span><span>${T?`<span class="small">${T.got} מתוך ${Math.max(124,T.all)} נ"ז</span><span class="pb" style="display:block"><i style="width:${pc}%"></i></span>`:'<span class="mut">אין תוכנית</span>'}</span><span class="small">${c.length?`<b>${Core.semName(k)}:</b> ${E(c.slice(0,3).map(i=>Core.info(i).n).join(', '))}${c.length>3?' ועוד '+(c.length-3):''}`:''}</span><span class="small">${A.length?`<span class="${u?'bad':''}">${u?u+' דחופות. ':''}</span>${E(A[0].t)}`:'אין התראות'}</span></button>`}).join('')||'<p>לא נמצאו סטודנטים מתאימים.</p>'};
+
+// ---- student card
+const open=id=>{const r=R.get(id);if(!r)return;const S=plan(r);cur=id;let h=`<div class="row sp"><h2 id="dt">${E(r.name||'ללא שם')}</h2><select id="stg" aria-label="מצב ליווי" style="width:auto">${Object.entries(STG).map(([k,v])=>`<option value="${k}" ${r.stage===k?'selected':''}>${v}</option>`).join('')}</select></div>`;
+ h+=`<div class="g2">${[['name','שם'],['phone','טלפון'],['email','מייל'],['sid','מספר סטודנט']].map(([k,n])=>`<label class="f">${n}<input data-fld="${k}" value="${E(r[k])}" ${k==='name'?'':'dir="ltr"'}></label>`).join('')}</div>`;
+ if(S&&S.notes)h+=`<p class="note"><b>בקשות אישיות:</b> ${E(S.notes)}</p>`;
+ h+=`<label class="f">ההערות שלי<textarea data-fld="notes" rows="3">${E(r.notes)}</textarea></label><div class="row"><button class="b" data-msg="${E(id)}" data-key="">הודעה לסטודנט</button>${S?`${r.user_id?'':'<span class="small mut">הסטודנט עוד לא נרשם לאתר</span>'}`:(r.user_id?'<span class="small mut">הסטודנט הפסיק לשתף את התוכנית</span>':`<button class="b go" data-auto="${E(id)}">לבנות תוכנית ראשונית</button>`)}<button class="b" data-rm="${E(id)}">מחיקה</button></div>`;
+ if(S){const{hard}=Core.check(S);h+=`<div class="sm2"><h2>התוכנית</h2><p class="small mut">סיום מתוכנן: ${Core.semName(Core.lastSem(S))}. קצב בסיסי, כולל אנגלית: ${S.pace.map((p,t)=>Core.TERM[t]+' '+p).join(', ')}.${S.auto?' התוכנית נבנתה אוטומטית ולא על ידי הסטודנט.':''}</p>`;
+ const ks=[...new Set(S.items.map(i=>i.s))].sort((a,b)=>a-b);h+=ks.map(k=>{const I=S.items.filter(i=>i.s===k);return`<h3 class="row sp"><span>${Core.semName(k)}${k===now?' (עכשיו)':''}</span>${k>=0&&I.some(i=>i.st==='p')?`<button class="b sm" data-reg="${k}">כולם רשומים</button>`:''}</h3>`+I.map(i=>{const d=Core.info(i);return`<div class="ln k-${d.f}"><span>${E(d.n)} <small>${d.num||''}</small>${hard[i.i]?`<br><small class="bad">${E(hard[i.i][0])}</small>`:''}${i.st==='x'?`<br><button class="b sm" data-retry="${i.i}">לשבץ מחדש</button>`:''}</span>${d.open?'<small>טרם נבחר</small>':`<select data-set="${i.i}" aria-label="מצב: ${E(d.n)}">${Object.entries(Core.ST).map(([s,n])=>`<option value="${s}" ${i.st===s?'selected':''}>${n}</option>`).join('')}</select>`}</div>`}).join('')}).join('')+'</div>'}
+ if(r.log?.length)h+=`<details><summary>היסטוריה</summary>${r.log.map(l=>`<p class="small">${new Date(l.t).toLocaleDateString('he-IL')}: ${E(l.x)}</p>`).join('')}</details>`;
+ const y=$('dlg').scrollTop;show(h);cur=id;$('dlg').scrollTop=y};
+const edit=(id,fn,t)=>{const r={...R.get(id)},S=plan(r);fn(r,S);if(S){S.updated=Date.now();r.plan=JSON.stringify(S)}r.updated=Date.now();if(t)log(r,t);put(id,r);draw();return r};
+document.addEventListener('change',e=>{const x=e.target.dataset;if(e.target.id==='stg'&&cur)edit(cur,r=>{r.stage=e.target.value},'מצב ליווי: '+STG[e.target.value]);
+ if(x.fld&&cur)edit(cur,r=>{r[x.fld]=e.target.value.trim()});
+ if(x.set&&cur){const id=cur,s=e.target.value,nm=Core.info(plan(R.get(id)).items.find(i=>i.i===x.set)).n;edit(id,(r,S)=>{Core.mark(S,x.set,s)},nm+': '+Core.ST[s]);open(id);if(s==='x')toast('נוספה התראה. אפשר לשבץ מחדש מתוך הכרטיס.')}});
+
+// ---- messages
+const tel=p=>{const d=String(p||'').replace(/\D/g,'');return d.startsWith('0')?'972'+d.slice(1):d};
+const msg=(id,text,title)=>{const r=R.get(id);show(`<h2 id="dt">${E(title)}</h2><p class="small mut">אפשר לערוך לפני השליחה. שום דבר לא נשלח עד שלוחצים על שליחה באפליקציה שנפתחת.</p><textarea id="mt" rows="9">${E(text)}</textarea><div class="row"><button class="b go" data-copy>העתקה</button><a class="b" id="wa">וואטסאפ</a><a class="b" id="ml">מייל</a></div><p class="small mut">${E([r?.phone,r?.email].filter(Boolean).join(' · ')||'אין פרטי קשר')}</p>`);
+ const up=()=>{const t=encodeURIComponent($('mt').value);$('wa').href=`https://wa.me/${tel(r?.phone)}?text=${t}`;$('ml').href=`mailto:${encodeURIComponent(r?.email||'')}?subject=${encodeURIComponent('תוכנית הלימודים שלך')}&body=${t}`};$('mt').oninput=up;up()};
+const first=r=>(r.name||'').split(' ')[0]||'';
+const invite=r=>`היי ${first(r)}, ברוכים הבאים לתואר בניהול וכלכלה!\nתוכנית לימודים טובה בתחילת הדרך חוסכת סמסטרים מיותרים ועוזרת לא להיתקע על דרישות קדם.\nהכנתי כלי שבונה תוכנית לפי הקצב שלך, ואפשר לשנות בה הכול:\n${LINK}\nאשמח ללוות אותך אישית לאורך התואר. אם זה מתאים לך, מסמנים בטופס שרוצים ליווי, והתוכנית מגיעה אליי אוטומטית.`;
+const about=(id,key)=>{const r=R.get(id),A=alertsOf(id,r).filter(a=>!key||a.key===key).filter(a=>!['wants'].includes(a.key));
+ if(key==='noplan'||!plan(r))return invite(r);return`היי ${first(r)}, מה שלומך?\nעברתי על תוכנית הלימודים שלך${A.length?' ורציתי לעדכן:\n'+A.slice(0,6).map(a=>'• '+a.t).join('\n'):' והכול נראה מסודר.'}\nאשמח לעזור אם צריך.`};
+
+// ---- codes
+const same=(o,skip)=>{const n=s=>String(s||'').trim().toLowerCase(),t=s=>tel(s);for(const f of[r=>o.uid&&r.uid===o.uid,r=>n(o.sid)&&n(r.sid)===n(o.sid),r=>n(o.email)&&n(r.email)===n(o.email),r=>t(o.phone)&&t(r.phone)===t(o.phone),r=>n(o.name)&&n(r.name).replace(/\s+/g,' ')===n(o.name).replace(/\s+/g,' ')]){const m=[...R].filter(([,r])=>f(r));if(m.length===1)return m[0][0];if(m.length>1)return null}return undefined};
+const takeCodes=()=>{const L=($('codes').value.match(/MK1\.[\w-]+/g)||[]).map(Core.decode),good=L.filter(Boolean);if(!good.length)return toast('לא נמצא קוד תקין. צריך להדביק את כל ההודעה.');
+ let a=0,u=0;for(const S of good){const id=same(S);if(id){edit(id,r=>{const old=plan(r);if(old)for(const o of old.items){const i=S.items.find(x=>x.i===o.i);if(i&&'vx'.includes(o.st)&&'pr'.includes(i.st)&&(o.st==='v'||i.s===o.s)){i.st=o.st;i.s=o.s;if(o.p)i.p=o.p}}
+   Object.assign(r,{uid:S.uid,name:S.name||r.name,email:S.email||r.email,phone:S.phone||r.phone,stage:S.mentor&&(r.stage==='lead'||r.stage==='none')?'wants':r.stage})},'התקבלה תוכנית מעודכנת');const r={...R.get(id),plan:JSON.stringify(S)};put(id,r);u++}
+  else{const r=rec({uid:S.uid,name:S.name,email:S.email,phone:S.phone,stage:S.mentor?'wants':'none',plan:JSON.stringify(S)});log(r,'התקבלה תוכנית');put(nid(),r);a++}}
+ $('codes').value='';tab='students';draw();toast(`נקלטו ${a} חדשים, ${u} עודכנו`+(L.length>good.length?`, ${L.length-good.length} קודים לא תקינים`:''))};
+$('newf').onsubmit=e=>{e.preventDefault();const o={name:$('nn').value.trim(),phone:$('np').value.trim(),email:$('ne').value.trim(),sid:$('ns').value.trim()};if(same({...o,name:''}))return toast('כבר יש סטודנט עם הפרטים האלה');const id=nid(),r=rec({...o,stage:'lead'});log(r,'נוסף');put(id,r);e.target.reset();draw();msg(id,invite(r),'הזמנה ל'+r.name)};
+
+// ---- excel
+const FLD={'':'להתעלם',name:'שם מלא',first:'שם פרטי',last:'שם משפחה',sid:'מספר סטודנט',email:'מייל',phone:'טלפון',course:'מספר קורס',sem:'סמסטר',grade:'ציון',status:'סטטוס'};
+const SYN=[['course',/(מס|קוד|סמל).*קורס|^קורס$|course/i],['first',/שם פרטי|first/i],['last',/שם משפחה|last ?name|surname/i],['email',/מייל|דוא|mail/i],['phone',/טלפון|נייד|phone|mobile/i],['sid',/ת\.?ז|תעודת זהות|זהות|מס.*סטודנט|מזהה|^id$|student.?(id|no)/i],['sem',/סמסטר|תקופה|semester|term/i],['grade',/ציון|grade|score/i],['status',/סטטוס|מצב|תוצאה|status|result/i],['name',/שם.*(סטודנט|מלא|תלמיד)|^שם$|^סטודנט$|^name$|full.?name/i]];
+const guess=t=>{t=String(t??'').trim();if(!t||/שם.*קורס|course.?name/i.test(t))return'';return(SYN.find(([,r])=>r.test(t))||[''])[0]};
+const semP=(t,def)=>{t=String(t??'');let m=t.match(/20\d\d/),y=m&&+m[0];const h=t.match(/תש["״']?פ["״']?([א-ט])?/);if(!y&&h)y=2020+(h[1]?'אבגדהוזחט'.indexOf(h[1])+1:0);const r=t.replace(/תש["״']?פ["״']?[א-ט]?/,'').replace(/סמסטר/g,''),l=(r.match(/(?:^|[^א-ת])([אבג])(?![א-ת])/)||[])[1]||(/סתיו/.test(r)?'א':/אביב/.test(r)?'ב':/קיץ/.test(r)?'ג':'');return y&&l?y*3+Core.TERM.indexOf(l):def};
+const statP=(st,g,pass)=>{st=String(st??'').trim();if(/לא עבר|נכשל|fail/i.test(st))return'x';if(/ביטל|פרש|בוטל|cancel/i.test(st))return'p';if(/עבר|פטור|הושלם|סיים|pass/i.test(st))return'v';if(/רשו|נרשם|פעיל|enrol|regist/i.test(st))return'r';const n=String(g??'').trim()===''?NaN:parseFloat(g);return isNaN(n)?'r':n>=pass?'v':'x'};
+const lib=()=>window.XLSX?Promise.resolve():new Promise((y,n)=>{const s=document.createElement('script');s.src='lib/xlsx.full.min.js';s.onload=y;s.onerror=()=>n(Error('רכיב האקסל לא נטען'));document.head.append(s)});
+const readFile=async f=>{if(!f)return;$('map').innerHTML='<p>קורא את הקובץ…</p>';try{await lib();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});xl={wb,name:f.name,sheet:wb.SheetNames[0]};sheet()}catch(e){$('map').innerHTML=`<p class="note">לא הצלחתי לקרוא את הקובץ. ${E(e.message)}</p>`}};
+const sheet=()=>{const rows=XLSX.utils.sheet_to_json(xl.wb.Sheets[xl.sheet],{header:1,raw:false,defval:''}).filter(r=>r.some(c=>String(c).trim()));let best=0,bs=-1;rows.slice(0,15).forEach((r,i)=>{const s=new Set(r.map(guess).filter(Boolean)).size;if(s>bs){bs=s;best=i}});
+ const w=Math.max(0,...rows.slice(0,50).map(r=>r.length));xl.head=Array.from({length:w},(_,i)=>String(rows[best]?.[i]??''));xl.rows=rows.slice(best+1);const seen=new Set();xl.map=xl.head.map(h=>{const g=guess(h);if(!g||seen.has(g))return'';seen.add(g);return g});xl.def=xl.def??now;xl.pass=xl.pass??60;mapView()};
+const parse=()=>{const ix=k=>xl.map.indexOf(k),g=(r,k)=>ix(k)<0?'':String(r[ix(k)]??'').trim();const G=new Map(),bad=[];xl.rows.forEach((r,n)=>{const o={name:g(r,'name')||[g(r,'first'),g(r,'last')].filter(Boolean).join(' '),sid:g(r,'sid'),email:g(r,'email'),phone:g(r,'phone')},key=o.sid||o.email||o.phone||o.name;if(!key)return;if(!G.has(key))G.set(key,{o,c:[]});if(ix('course')>=0){const c=(g(r,'course').match(/\d{5}/)||[])[0];if(!c||!Core.C[c]){if(g(r,'course'))bad.push(g(r,'course'));return}G.get(key).c.push({c:+c,k:semP(g(r,'sem'),xl.def),st:statP(g(r,'status'),g(r,'grade'),xl.pass)})}});
+ let ex=0,nw=0,amb=[];for(const x of G.values()){x.id=same(x.o);if(x.id)ex++;else if(x.id===null)amb.push(x.o.name||x.o.sid);else nw++}return{G,bad:[...new Set(bad)],ex,nw,amb,n:[...G.values()].reduce((a,x)=>a+x.c.length,0)}};
+const mapView=()=>{const P=parse(),has=xl.map.some(m=>['name','last','sid','email','phone'].includes(m));
+ $('map').innerHTML=`<h2>${E(xl.name)}</h2>${xl.wb.SheetNames.length>1?`<label class="f">גיליון<select id="sh">${xl.wb.SheetNames.map((s,i)=>`<option value="${i}" ${s===xl.sheet?'selected':''}>${E(s)}</option>`).join('')}</select></label>`:''}<p>כך זיהיתי את העמודות. אפשר לתקן מעל כל עמודה.</p><div class="scroll"><table><tr>${xl.head.map((h,i)=>`<th>${E(h)||'(ללא כותרת)'}<br><select data-col="${i}" aria-label="סוג העמודה ${E(h)}">${Object.entries(FLD).map(([k,v])=>`<option value="${k}" ${xl.map[i]===k?'selected':''}>${v}</option>`).join('')}</select></th>`).join('')}</tr>${xl.rows.slice(0,5).map(r=>`<tr>${xl.head.map((_,i)=>`<td>${E(r[i])}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="g2"><label class="f">סמסטר לשורות בלי סמסטר<select id="dfs">${Array.from({length:16},(_,i)=>now-9+i).map(k=>`<option value="${k}" ${k===xl.def?'selected':''}>${Core.semName(k)}</option>`).join('')}</select></label><label class="f">ציון עובר<input id="pas" type="number" value="${xl.pass}" min="0" max="100"></label></div>
+ <p><b>${xl.rows.length} שורות.</b> ${P.ex} סטודנטים קיימים, ${P.nw} חדשים, ${P.n} הרשמות או תוצאות.</p>${P.bad.length?`<p class="note">קורסים שלא מוכרים בתוכנית וידולגו: ${E(P.bad.slice(0,12).join(', '))}</p>`:''}${P.amb.length?`<p class="note">יש יותר מסטודנט אחד עם אותם פרטים, ולכן ידולגו: ${E(P.amb.slice(0,10).join(', '))}</p>`:''}${has?'':'<p class="note">צריך לפחות עמודה אחת שמזהה את הסטודנט.</p>'}
+ <button class="b go" data-apply ${has&&P.ex+P.nw?'':'disabled'}>לקלוט לדשבורד</button>`;
+ if($('sh'))$('sh').onchange=e=>{xl.sheet=xl.wb.SheetNames[e.target.value];sheet()};$('dfs').onchange=e=>{xl.def=+e.target.value;mapView()};$('pas').onchange=e=>{xl.pass=+e.target.value;mapView()};$('map').querySelectorAll('[data-col]').forEach(s=>s.onchange=()=>{if(s.value)xl.map=xl.map.map(m=>m===s.value?'':m);xl.map[s.dataset.col]=s.value;mapView()})};
+const apply=()=>{const P=parse(),undo=[];let miss=[];for(const x of P.G.values()){if(x.id===null)continue;const id=x.id||nid(),old=R.get(id);undo.push([id,old]);const r=old?{...old}:rec({...x.o,stage:'active'});for(const k of['name','sid','email','phone'])if(!r[k]&&x.o[k])r[k]=x.o[k];
+  if(x.c.length){let S=plan(r);if(!S){S=Core.blank();S.name=r.name;S.auto=1;S.start=Math.min(...x.c.map(c=>c.k));Core.plan(S);S.fresh=1}
+   for(const c of x.c.sort((a,b)=>a.k-b.k)){let i=S.items.find(i=>Core.numOf(i)===c.c);if(!i){i=S.items.find(i=>{const d=Core.info(i);return d.open&&d.slot.list.includes(c.c)});if(i)i.p=c.c}
+    if(!i){miss.push(c.c);continue}if(i.st==='v'&&c.st!=='v')continue;if(c.st!=='p'||i.st!=='p')i.s=c.k;Core.mark(S,i.i,c.st)}
+   S.start=Math.min(S.start,...x.c.map(c=>c.k));if(S.fresh){delete S.fresh;Core.plan(S,now+1)}else Core.settle(S);S.updated=Date.now();r.plan=JSON.stringify(S);log(r,`נקלטו ${x.c.length} שורות מ-${xl.name}`)}
+  r.updated=Date.now();put(id,r)}
+ lastImport=undo;tab='alerts';draw();$('map').innerHTML=`<p class="note">הקובץ נקלט: ${undo.length} סטודנטים.${miss.length?' לא נמצא מקום בתוכנית לקורסים: '+[...new Set(miss)].join(', '):''} <button class="b sm" data-undoimp>ביטול הקליטה</button></p>`;toast('הקובץ נקלט. ההתראות התעדכנו.')};
+$('file').onchange=e=>readFile(e.target.files[0]);for(const v of['dragover','dragleave','drop'])$('drop').addEventListener(v,e=>{e.preventDefault();$('drop').classList.toggle('on',v==='dragover');if(v==='drop')readFile(e.dataTransfer.files[0])});
+$('exp').onclick=async()=>{try{await lib();const rows=[...R.values()].flatMap(r=>{const S=plan(r),b={שם:r.name,'מספר סטודנט':r.sid,מייל:r.email,טלפון:r.phone,ליווי:STG[r.stage]};return S?S.items.map(i=>{const d=Core.info(i);return{...b,'מספר קורס':d.num||'','שם קורס':d.n,סמסטר:Core.semName(i.s),סטטוס:Core.ST[i.st]}}):[b]});const w=XLSX.utils.book_new(),s=XLSX.utils.json_to_sheet(rows);w.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(w,s,'סטודנטים');await dl.save({filename:'students.xlsx',data:new Blob([XLSX.write(w,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})})}catch(e){toast('הייצוא לא הושלם')}};
+
+// ---- sample data, kept in memory only
+const sample=()=>{demo=true;R=new Map();[['נועה לדוגמה','active',-5,[3,3,1],10627],['איתי לדוגמה','active',-3,[2,2,2],null],['מאיה לדוגמה','wants',1,[4,4,2],null],['יוסי לדוגמה','lead',null],['דנה לדוגמה','active',-8,[3,3,2],null]].forEach(([n,stage,off,pace,fail],j)=>{const r=rec({name:n,stage,phone:'050000000'+j,email:`demo${j}@example.com`});if(off!==null){const S=Core.blank();Object.assign(S,{name:n,start:now+off,pace,eng:3,mentor:true});Core.plan(S);S.items.forEach(i=>{const d=Core.info(i);if(i.s<now&&d.open)i.p=d.slot.list.find(n=>!S.items.some(o=>o.p===n))});S.items.forEach(i=>{if(i.s<now&&!Core.info(i).open)i.st='v';else if(i.s===now&&!Core.info(i).open&&j!==1)i.st='r'});if(fail)Core.mark(S,String(fail),'x');r.plan=JSON.stringify(S)}R.set('demo'+j,r)});mode();draw()};
+const mode=()=>{$('mode').hidden=real();$('mode').innerHTML=demo?'אלה סטודנטים בדויים לדוגמה. שום דבר כאן לא נשמר. <button class="b sm" data-exit>לחזור לנתונים שלי</button>':'השמירה לא זמינה כרגע, ולכן שינויים לא יישמרו. כדאי לבדוק את החיבור ולרענן את הדף.'};
+let live=new Map();
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if('close'in x)close();else if(x.tab||x.go){tab=x.tab||x.go;draw()}else if('demo'in x)sample();else if('exit'in x){demo=false;R=new Map(live);mode();draw()}
+ else if(x.open)open(x.open);else if(x.msg)msg(x.msg,about(x.msg,x.key),'הודעה ל'+(R.get(x.msg).name||'סטודנט'));else if(x.dis)edit(x.dis,r=>{r.dismissed=[...(r.dismissed||[]),x.key].slice(-200)},'התראה סומנה כטופלה');
+ else if('codes'in x)takeCodes();else if('apply'in x)apply();
+ else if('undoimp'in x){for(const[i,o]of lastImport||[])o?put(i,o):del(i);lastImport=null;$('map').innerHTML='';draw();toast('הקליטה בוטלה')}
+ else if('copy'in x)navigator.clipboard.writeText($('mt').value).then(()=>toast('הועתק')).catch(()=>{$('mt').select();toast('הטקסט מסומן, אפשר להעתיק')});
+ else if(x.reg&&cur){const id=cur;edit(id,(r,S)=>S.items.forEach(i=>{if(i.s===+x.reg&&i.st==='p'&&!Core.info(i).open)i.st='r'}),'רשום לסמסטר '+Core.semName(+x.reg));open(id)}
+ else if(x.retry&&cur){const id=cur;edit(id,(r,S)=>Core.retry(S,x.retry),'קורס שובץ מחדש');open(id);toast('שובץ מחדש, והקורסים התלויים בו הותאמו')}
+ else if(x.code){const r=R.get(x.code);msg(x.code,`היי ${first(r)}, עדכנתי את התוכנית שלך.\nכדי לפתוח: נכנסים לקישור, לוחצים "יש לי קוד של תוכנית" ומדביקים את ההודעה.\n${LINK}\n${Core.encode(plan(r))}`,'קוד מעודכן')}
+ else if(x.auto){edit(x.auto,r=>{const S=Core.blank();S.name=r.name;S.auto=1;Core.plan(S);r.plan=JSON.stringify(S)},'נבנתה תוכנית ראשונית');open(x.auto)}
+ else if(x.rm)show(`<h2 id="dt">למחוק את ${E(R.get(x.rm).name)}?</h2><p>${R.get(x.rm).user_id?'ההערות וההיסטוריה שלך יימחקו והסטודנט יוסר מהרשימה. התוכנית תישאר בחשבון שלו.':'התוכנית, ההערות וההיסטוריה יימחקו.'} אי אפשר לשחזר.</p><button class="b go" data-rm2="${E(x.rm)}">למחוק לצמיתות</button>`);
+ else if(x.rm2){del(x.rm2);close();draw();toast('נמחק')}});
+$('q').oninput=list;$('flt').innerHTML='<option value="">כל הסטודנטים</option>'+Object.entries(STG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');$('flt').onchange=list;
+draw();
+(async()=>{const c=window.claude;const t=setTimeout(mode,10000);try{db=c?.use?await c.use('db'):null}catch(e){}
+ if(!db){clearTimeout(t);mode();return}
+ db.collection('students').onSnapshot(s=>{clearTimeout(t);live=new Map(s.docs.map(d=>[d.id,d.data()]));for(const[i,v]of pend)v?live.set(i,v):live.delete(i);if(demo)return;R=new Map(live);mode();draw()},()=>{clearTimeout(t);db=null;mode();toast('לא הצלחתי לטעון את הנתונים')});
+ try{dl=await c.use('downloads');list()}catch(e){}})();$('out').onclick=()=>MK.leave();
+};
+Cloud.advisor();
+</script></body></html>
